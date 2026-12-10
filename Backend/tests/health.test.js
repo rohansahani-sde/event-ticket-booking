@@ -1,5 +1,6 @@
+import { describe, it, expect } from '@jest/globals';
 import request from 'supertest'
-import app from "../src/app"
+import app from '../src/app.js'
 
 describe('GET /api/health', () => {
   it('returns 200 and an ok status', async () => {
