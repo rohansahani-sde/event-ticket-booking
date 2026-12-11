@@ -16,3 +16,12 @@ export const login = async (req, res) =>{
     res.status(200).json(result);
     
 }
+
+export const getMe = async (req, res) =>{
+    res.status(200).json({
+        id: req.user._id,
+        name: req.user.name,
+        email: req.user.email,
+        role: req.user.role,
+    })
+}
