@@ -1,4 +1,9 @@
 /**
+ * Supported event categories matching the backend schema.
+ */
+export const EVENT_CATEGORIES = ['concert', 'conference', 'sports', 'theatre'];
+
+/**
  * Format an ISO date string into a readable date and time in the user's locale.
  * Example: "Sat, 25 Dec 2026, 6:00 PM"
  */
@@ -132,6 +137,29 @@ export function getSeatSummary(event, status = getEventStatus(event)) {
     label: `${seats} seats left`,
     toneClass: 'text-muted',
   };
+}
+
+/**
+ * Convert an ISO date string to the local "YYYY-MM-DDTHH:mm" format required by datetime-local inputs.
+ */
+export function toDateTimeLocalValue(isoString) {
+  if (!isoString) {
+    return '';
+  }
+
+  const date = new Date(isoString);
+  if (Number.isNaN(date.getTime())) {
+    return '';
+  }
+
+  const pad = (value) => String(value).padStart(2, '0');
+  const year = date.getFullYear();
+  const month = pad(date.getMonth() + 1);
+  const day = pad(date.getDate());
+  const hours = pad(date.getHours());
+  const minutes = pad(date.getMinutes());
+
+  return `${year}-${month}-${day}T${hours}:${minutes}`;
 }
 
 /**

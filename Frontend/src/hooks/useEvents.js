@@ -20,29 +20,33 @@ function buildSearchParams(filters = {}) {
 }
 
 /**
- * Custom hook for fetching upcoming events with optional search filters.
+ * Custom hook for fetching upcoming events from a specified endpoint (default /events/search).
  */
-export function useEvents() {
+export function useEvents(endpoint = '/events/search') {
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  const fetchEvents = useCallback(async (filters = {}) => {
-    setLoading(true);
-    setError('');
+  const fetchEvents = useCallback(
+    async (filters = {}) => {
+      setLoading(true);
+      setError('');
 
-    try {
-      const params = buildSearchParams(filters);
-      const response = await api.get('/events/search', { params });
-      setEvents(Array.isArray(response.data) ? response.data : []);
-    } catch (err) {
-      const message =
-        err?.response?.data?.message || err?.message || 'Unable to load events.';
-      setError(message);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+      try {
+        const params = buildSearchParams(filters);
+        const config = Object.keys(params).length > 0 ? { params } : undefined;
+        const response = await api.get(endpoint, config);
+        setEvents(Array.isArray(response.data) ? response.data : []);
+      } catch (err) {
+        const message =
+          err?.response?.data?.message || err?.message || 'Unable to load events.';
+        setError(message);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [endpoint]
+  );
 
   return {
     events,

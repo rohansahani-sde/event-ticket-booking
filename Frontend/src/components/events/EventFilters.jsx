@@ -1,11 +1,9 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
-import { capitalizeLabel } from '../../utils/formatters';
+import { EVENT_CATEGORIES, capitalizeLabel } from '../../utils/formatters';
 import Alert from '../common/Alert';
 import Button from '../common/Button';
 import Input from '../common/Input';
-
-const CATEGORIES = ['concert', 'conference', 'sports', 'theatre'];
 
 /**
  * Compact filter bar for searching upcoming events by name, category, venue, dates, and price.
@@ -61,7 +59,7 @@ export function EventFilters({
             className="h-10 w-full rounded-lg border border-border bg-surface px-3 text-sm text-ink transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:bg-neutral-bg disabled:text-muted"
           >
             <option value="">All categories</option>
-            {CATEGORIES.map((category) => (
+            {EVENT_CATEGORIES.map((category) => (
               <option key={category} value={category}>
                 {capitalizeLabel(category)}
               </option>
