@@ -1,30 +1,74 @@
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import { useAuth } from './hooks/useAuth';
+import ProtectedRoute from './routes/ProtectedRoute';
+import AdminRoute from './routes/AdminRoute';
+import Layout from './components/common/Layout';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import Dashboard from './pages/Dashboard';
+import EventDetails from './pages/EventDetails';
+import MyBookings from './pages/MyBookings';
+import AdminDashboard from './pages/AdminDashboard';
+
 /**
- * Temporary placeholder page to verify the Vite, React, and Tailwind CSS v4 setup.
+ * Redirects authenticated users away from guest-only pages like /login and /register.
+ */
+function GuestRoute({ children }) {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return null;
+  }
+
+  if (user) {
+    return <Navigate to="/" replace />;
+  }
+
+  return children;
+}
+
+/**
+ * Root application component configuring authentication state and client-side routes.
  */
 function App() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex items-center justify-center px-4 py-12">
-      <main className="w-full max-w-lg rounded-xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
-        <div className="inline-flex items-center rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700 ring-1 ring-inset ring-indigo-700/10">
-          Frontend Ready
-        </div>
+    <BrowserRouter>
+      <AuthProvider>
+        <Routes>
+          <Route
+            path="/login"
+            element={
+              <GuestRoute>
+                <Login />
+              </GuestRoute>
+            }
+          />
+          <Route
+            path="/register"
+            element={
+              <GuestRoute>
+                <Register />
+              </GuestRoute>
+            }
+          />
 
-        <h1 className="mt-4 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
-          Event Ticket Booking
-        </h1>
+          <Route element={<ProtectedRoute />}>
+            <Route element={<Layout />}>
+              <Route path="/" element={<Dashboard />} />
+              <Route path="/events/:id" element={<EventDetails />} />
+              <Route path="/bookings" element={<MyBookings />} />
 
-        <p className="mt-2 text-sm leading-6 text-slate-600">
-          The React, Vite, and Tailwind CSS v4 workspace is configured and ready for feature development.
-        </p>
+              <Route element={<AdminRoute />}>
+                <Route path="/admin" element={<AdminDashboard />} />
+              </Route>
+            </Route>
+          </Route>
 
-        <div className="mt-6 border-t border-slate-100 pt-4 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2">
-          <span>API Base URL</span>
-          <code className="rounded bg-slate-100 px-2 py-0.5 font-mono text-slate-700">
-            {import.meta.env.VITE_API_URL || 'Not configured'}
-          </code>
-        </div>
-      </main>
-    </div>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
 
