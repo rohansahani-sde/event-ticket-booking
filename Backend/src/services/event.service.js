@@ -91,3 +91,15 @@ export const deleteEvent = async (id) => {
   const event = await getEventById(id);
   await event.deleteOne();
 };
+
+export const addSeats = async (id, seats) => {
+  const event = await Event.findByIdAndUpdate(
+    id,
+    { $inc: { seatsAvailable: seats } },
+    { new: true }
+  );
+  if (!event) {
+    throw new ApiError(404, 'Event not found');
+  }
+  return event;
+};

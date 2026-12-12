@@ -1,5 +1,5 @@
 import * as eventService from '../services/event.service.js';
-import { validateEvent } from '../validators/event.validator.js';
+import { validateEvent, validateSeats } from '../validators/event.validator.js';
 
 export const createEvent = async (req, res) => {
   validateEvent(req.body);
@@ -31,4 +31,10 @@ export const updateEvent = async (req, res) => {
 export const deleteEvent = async (req, res) => {
   await eventService.deleteEvent(req.params.id);
   res.status(200).json({ message: 'Event deleted' });
+};
+
+export const addSeats = async (req, res) => {
+  validateSeats(req.body);
+  const event = await eventService.addSeats(req.params.id, req.body.seats);
+  res.status(200).json(event);
 };

@@ -44,3 +44,10 @@ export const validateEvent = (body, isUpdate = false) => {
     );
   }
 };
+
+
+export const validateSeats = ({ seats } = {}) => {
+  if (!Number.isInteger(seats) || seats < 1) {
+    throw new ApiError(400, 'Seats must be a whole number of at least 1');
+  }
+};
