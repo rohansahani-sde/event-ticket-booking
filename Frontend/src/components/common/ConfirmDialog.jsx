@@ -1,4 +1,5 @@
 import { useId, useRef } from 'react';
+import { X } from 'lucide-react';
 import { useDialogAccessibility } from '../../hooks/useDialogAccessibility';
 import Alert from './Alert';
 import Button from './Button';
@@ -42,7 +43,7 @@ export function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 px-4 py-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ink-950/60 px-4 py-6"
       onClick={handleBackdropClick}
     >
       <div
@@ -50,11 +51,22 @@ export function ConfirmDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
-        className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-lg border border-border bg-surface p-5 text-left sm:p-6"
+        className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-xl border border-border bg-surface p-5 text-left shadow-xl sm:p-6"
       >
-        <h2 id={titleId} className="text-lg font-medium leading-snug text-ink break-words">
-          {title}
-        </h2>
+        <div className="flex items-start justify-between gap-3">
+          <h2 id={titleId} className="text-lg font-medium leading-snug text-ink break-words">
+            {title}
+          </h2>
+          <button
+            type="button"
+            onClick={onCancel}
+            disabled={loading}
+            aria-label="Close dialog"
+            className="inline-flex h-10 w-10 -my-2 -mr-2 shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:bg-table-hover hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+          >
+            <X size={18} strokeWidth={1.75} aria-hidden="true" />
+          </button>
+        </div>
 
         <p id={descriptionId} className="mt-2 text-sm leading-5 text-muted break-words">
           {message}

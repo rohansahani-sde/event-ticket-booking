@@ -1,16 +1,23 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { LogOut, Menu, X } from 'lucide-react';
+import logoMark from '../../assets/logo.svg';
 import { useAuth } from '../../hooks/useAuth';
 import Button from './Button';
 
 /**
- * Top navigation bar with subtle active-route underline and responsive mobile menu.
+ * Sticky dark navy navigation bar with gold active-link underline and responsive mobile menu.
  */
 export function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const showAdminLabel =
+    user?.role === 'admin' &&
+    user?.name?.trim().toLowerCase() !== 'admin';
+
+  const userInitial = user?.name?.trim()?.charAt(0)?.toUpperCase() || 'U';
 
   const handleLogout = () => {
     logout();
@@ -23,29 +30,30 @@ export function Navbar() {
   };
 
   const navLinkClass = ({ isActive }) =>
-    `inline-flex h-16 items-center border-b-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+    `inline-flex h-16 items-center border-b-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 ${
       isActive
-        ? 'border-accent text-ink'
-        : 'border-transparent text-muted hover:text-ink'
+        ? 'border-gold-500 text-white'
+        : 'border-transparent text-on-dark-muted hover:text-white'
     }`;
 
   const mobileNavLinkClass = ({ isActive }) =>
-    `flex min-h-10 items-center border-l-2 pl-3 pr-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+    `flex min-h-10 items-center border-l-2 pl-3 pr-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 ${
       isActive
-        ? 'border-accent font-medium text-ink'
-        : 'border-transparent text-muted hover:text-ink'
+        ? 'border-gold-500 text-white'
+        : 'border-transparent text-on-dark-muted hover:text-white'
     }`;
 
   return (
-    <header className="border-b border-border bg-surface">
+    <header className="sticky top-0 z-40 border-b border-ink-800 bg-ink-950 text-white">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-8">
           <Link
             to="/"
             onClick={closeMenu}
-            className="inline-flex min-h-10 items-center rounded text-lg font-semibold tracking-tight text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            className="inline-flex min-h-10 items-center gap-2.5 rounded text-lg font-semibold tracking-tight text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
           >
-            Eventix
+            <img src={logoMark} alt="" className="h-7 w-7 shrink-0" />
+            <span>Eventix</span>
           </Link>
 
           {user && (
@@ -69,22 +77,41 @@ export function Navbar() {
         <div className="hidden items-center gap-4 md:flex">
           {user ? (
             <>
-              <span className="max-w-48 truncate text-sm text-muted">{user.name}</span>
-              <Button variant="secondary" onClick={handleLogout}>
-                Logout
+              <div className="flex items-center gap-2.5">
+                <span
+                  aria-hidden="true"
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink-700 text-xs font-semibold text-white"
+                >
+                  {userInitial}
+                </span>
+                <span className="max-w-44 truncate text-sm text-on-dark-muted">
+                  {user.name}
+                </span>
+                {showAdminLabel && (
+                  <span className="text-xs text-on-dark-muted">Admin</span>
+                )}
+              </div>
+
+              <Button
+                variant="dark-outline"
+                onClick={handleLogout}
+                className="gap-1.5"
+              >
+                <LogOut size={16} strokeWidth={1.75} aria-hidden="true" />
+                <span>Logout</span>
               </Button>
             </>
           ) : (
             <>
               <Link
                 to="/login"
-                className="inline-flex min-h-10 items-center rounded px-2 text-sm font-medium text-muted transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="inline-flex min-h-10 items-center rounded px-2 text-sm font-medium text-on-dark-muted transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
               >
                 Sign in
               </Link>
               <Link
                 to="/register"
-                className="inline-flex h-10 items-center justify-center rounded-lg bg-accent px-4 text-sm font-medium text-white transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                className="inline-flex h-10 items-center justify-center rounded-lg bg-accent px-4 text-sm font-medium text-white transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
               >
                 Create account
               </Link>
@@ -99,7 +126,7 @@ export function Navbar() {
           aria-expanded={mobileMenuOpen}
           aria-controls="mobile-navigation"
           aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface text-ink hover:bg-neutral-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:hidden cursor-pointer"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-ink-700 bg-transparent text-white transition-colors hover:bg-ink-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 md:hidden cursor-pointer"
         >
           {mobileMenuOpen ? (
             <X size={18} strokeWidth={1.75} aria-hidden="true" />
@@ -113,7 +140,7 @@ export function Navbar() {
       {mobileMenuOpen && (
         <div
           id="mobile-navigation"
-          className="border-t border-border bg-surface px-4 py-4 md:hidden"
+          className="border-t border-ink-800 bg-ink-950 px-4 py-4 md:hidden"
         >
           {user ? (
             <div className="space-y-3">
@@ -131,10 +158,31 @@ export function Navbar() {
                 )}
               </nav>
 
-              <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
-                <span className="min-w-0 truncate text-sm text-muted">{user.name}</span>
-                <Button variant="secondary" onClick={handleLogout}>
-                  Logout
+              <div className="flex items-center justify-between gap-3 border-t border-ink-800 pt-3">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink-700 text-xs font-semibold text-white"
+                  >
+                    {userInitial}
+                  </span>
+                  <span className="min-w-0 truncate text-sm text-on-dark-muted">
+                    {user.name}
+                  </span>
+                  {showAdminLabel && (
+                    <span className="shrink-0 text-xs text-on-dark-muted">
+                      Admin
+                    </span>
+                  )}
+                </div>
+
+                <Button
+                  variant="dark-outline"
+                  onClick={handleLogout}
+                  className="shrink-0 gap-1.5"
+                >
+                  <LogOut size={16} strokeWidth={1.75} aria-hidden="true" />
+                  <span>Logout</span>
                 </Button>
               </div>
             </div>
@@ -143,14 +191,14 @@ export function Navbar() {
               <Link
                 to="/login"
                 onClick={closeMenu}
-                className="inline-flex h-10 items-center justify-center rounded-lg border border-border bg-surface px-4 text-sm font-medium text-ink hover:bg-neutral-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="inline-flex h-10 items-center justify-center rounded-lg border border-ink-700 bg-transparent px-4 text-sm font-medium text-white transition-colors hover:bg-ink-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
               >
                 Sign in
               </Link>
               <Link
                 to="/register"
                 onClick={closeMenu}
-                className="inline-flex h-10 items-center justify-center rounded-lg bg-accent px-4 text-sm font-medium text-white hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="inline-flex h-10 items-center justify-center rounded-lg bg-accent px-4 text-sm font-medium text-white transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
               >
                 Create account
               </Link>

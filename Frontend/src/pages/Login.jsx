@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import Alert from '../components/common/Alert';
+import AuthShell from '../components/common/AuthShell';
 import Button from '../components/common/Button';
 import Input from '../components/common/Input';
 
@@ -63,87 +64,79 @@ export function Login() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-bg px-4 py-12">
-      <div className="w-full max-w-md rounded-lg border border-border bg-surface p-6 sm:p-8">
-        <div className="mb-6 text-left">
-          <Link
-            to="/"
-            className="inline-block rounded text-sm font-semibold tracking-tight text-ink hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-          >
-            Eventix
-          </Link>
-          <h1 className="mt-4 text-2xl font-semibold leading-tight tracking-tight text-ink">
-            Sign in
-          </h1>
-          <p className="mt-1 text-sm text-muted">
-            Enter your account credentials to continue.
-          </p>
-        </div>
-
-        {serverError && (
-          <Alert variant="error" className="mb-5">
-            {serverError}
-          </Alert>
-        )}
-
-        <form onSubmit={handleSubmit} noValidate className="space-y-4">
-          <Input
-            label="Email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            placeholder="name@example.com"
-            value={email}
-            onChange={(e) => {
-              setEmail(e.target.value);
-              if (fieldErrors.email) {
-                setFieldErrors((prev) => ({ ...prev, email: '' }));
-              }
-            }}
-            error={fieldErrors.email}
-            disabled={submitting}
-            required
-          />
-
-          <Input
-            label="Password"
-            name="password"
-            type="password"
-            autoComplete="current-password"
-            placeholder="Minimum 6 characters"
-            value={password}
-            onChange={(e) => {
-              setPassword(e.target.value);
-              if (fieldErrors.password) {
-                setFieldErrors((prev) => ({ ...prev, password: '' }));
-              }
-            }}
-            error={fieldErrors.password}
-            disabled={submitting}
-            required
-          />
-
-          <Button
-            type="submit"
-            variant="primary"
-            disabled={submitting}
-            className="w-full"
-          >
-            {submitting ? 'Signing in...' : 'Sign in'}
-          </Button>
-        </form>
-
-        <p className="mt-6 text-left text-sm text-muted">
-          No account?{' '}
-          <Link
-            to="/register"
-            className="rounded font-medium text-accent hover:text-accent-hover underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-          >
-            Create one
-          </Link>
+    <AuthShell>
+      <div className="mb-6 text-left">
+        <h1 className="text-2xl font-semibold leading-tight tracking-tight text-ink">
+          Sign in
+        </h1>
+        <p className="mt-1 text-sm text-muted">
+          Enter your account credentials to continue.
         </p>
       </div>
-    </div>
+
+      {serverError && (
+        <Alert variant="error" className="mb-5">
+          {serverError}
+        </Alert>
+      )}
+
+      <form onSubmit={handleSubmit} noValidate className="space-y-4">
+        <Input
+          label="Email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          placeholder="name@example.com"
+          value={email}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (fieldErrors.email) {
+              setFieldErrors((prev) => ({ ...prev, email: '' }));
+            }
+          }}
+          error={fieldErrors.email}
+          disabled={submitting}
+          required
+        />
+
+        <Input
+          label="Password"
+          name="password"
+          type="password"
+          autoComplete="current-password"
+          placeholder="Minimum 6 characters"
+          value={password}
+          onChange={(e) => {
+            setPassword(e.target.value);
+            if (fieldErrors.password) {
+              setFieldErrors((prev) => ({ ...prev, password: '' }));
+            }
+          }}
+          error={fieldErrors.password}
+          disabled={submitting}
+          required
+        />
+
+        <Button
+          type="submit"
+          variant="primary"
+          disabled={submitting}
+          className="w-full"
+        >
+          {submitting ? 'Signing in...' : 'Sign in'}
+        </Button>
+      </form>
+
+      <p className="mt-6 text-left text-sm text-muted">
+        No account?{' '}
+        <Link
+          to="/register"
+          className="rounded font-medium text-accent underline-offset-4 hover:text-accent-hover hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+        >
+          Create one
+        </Link>
+      </p>
+    </AuthShell>
   );
 }
 

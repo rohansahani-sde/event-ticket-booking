@@ -1,4 +1,5 @@
 import { useId, useRef, useState } from 'react';
+import { X } from 'lucide-react';
 import { useDialogAccessibility } from '../../hooks/useDialogAccessibility';
 import api from '../../services/api';
 import {
@@ -150,18 +151,29 @@ function EventFormDialogContent({ event, onClose, onSuccess }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 px-4 py-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ink-950/60 px-4 py-6"
       onClick={handleBackdropClick}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-lg border border-border bg-surface p-5 text-left sm:p-6"
+        className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-border bg-surface p-5 text-left shadow-xl sm:p-6"
       >
-        <h2 id={titleId} className="text-lg font-medium leading-snug text-ink">
-          {isEditing ? 'Edit event' : 'Add event'}
-        </h2>
+        <div className="flex items-start justify-between gap-3">
+          <h2 id={titleId} className="text-lg font-medium leading-snug text-ink">
+            {isEditing ? 'Edit event' : 'Add event'}
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            disabled={submitting}
+            aria-label="Close dialog"
+            className="inline-flex h-10 w-10 -my-2 -mr-2 shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:bg-table-hover hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+          >
+            <X size={18} strokeWidth={1.75} aria-hidden="true" />
+          </button>
+        </div>
 
         {serverError && (
           <Alert variant="error" className="mt-4">
@@ -198,10 +210,10 @@ function EventFormDialogContent({ event, onClose, onSuccess }) {
                 disabled={submitting}
                 aria-invalid={fieldErrors.category ? 'true' : undefined}
                 aria-describedby={fieldErrors.category ? categoryErrorId : undefined}
-                className={`h-10 w-full rounded-lg border bg-surface px-3 text-sm text-ink transition-colors focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-neutral-bg disabled:text-muted ${
+                className={`h-10 w-full rounded-lg border bg-surface px-3 text-sm text-ink transition-colors focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-disabled-bg disabled:text-disabled-text ${
                   fieldErrors.category
                     ? 'border-danger focus:border-danger focus:ring-danger/20'
-                    : 'border-border focus:border-accent focus:ring-accent/20'
+                    : 'border-input-border focus:border-accent focus:ring-accent/20'
                 }`}
               >
                 <option value="">Select category</option>

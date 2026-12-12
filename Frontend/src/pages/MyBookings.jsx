@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Ticket } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import api from '../services/api';
 import Alert from '../components/common/Alert';
@@ -14,7 +15,7 @@ const FILTER_OPTIONS = [
 ];
 
 /**
- * Placeholder skeleton list displayed while bookings are loading.
+ * Placeholder skeleton list matching the ticket-styled BookingCard layout.
  */
 function BookingListSkeleton() {
   return (
@@ -22,19 +23,24 @@ function BookingListSkeleton() {
       {Array.from({ length: 3 }).map((_, index) => (
         <div
           key={index}
-          className="rounded-lg border border-border bg-surface p-5 animate-pulse"
+          className="rounded-lg border border-border bg-surface p-5 shadow-sm animate-pulse"
         >
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-            <div className="space-y-2.5">
-              <div className="h-3 w-28 rounded bg-neutral-bg" />
-              <div className="h-5 w-52 rounded bg-neutral-bg" />
-              <div className="h-4 w-40 rounded bg-neutral-bg" />
-              <div className="h-4 w-44 rounded bg-neutral-bg" />
+          <div className="flex items-start gap-4">
+            <div className="h-14 w-14 shrink-0 rounded-lg bg-skeleton" />
+            <div className="min-w-0 flex-1 space-y-2">
+              <div className="h-5 w-52 max-w-full rounded bg-skeleton" />
+              <div className="h-3.5 w-40 rounded bg-skeleton" />
+              <div className="h-3.5 w-24 rounded bg-skeleton" />
             </div>
-            <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end">
-              <div className="h-5 w-16 rounded bg-neutral-bg" />
-              <div className="h-9 w-28 rounded-lg bg-neutral-bg" />
+          </div>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-border pt-4">
+            <div className="flex items-center gap-4">
+              <div className="h-3.5 w-24 rounded bg-skeleton" />
+              <div className="h-3.5 w-16 rounded bg-skeleton" />
+              <div className="h-4 w-14 rounded bg-skeleton" />
+              <div className="h-5 w-20 rounded-full bg-skeleton" />
             </div>
+            <div className="h-10 w-28 rounded-lg bg-skeleton" />
           </div>
         </div>
       ))}
@@ -43,7 +49,7 @@ function BookingListSkeleton() {
 }
 
 /**
- * Displays the authenticated user's bookings with status filtering and cancellation.
+ * Displays the authenticated user's bookings with a dark header band, status filters, and cancellation.
  */
 export function MyBookings() {
   useDocumentTitle('My bookings');
@@ -174,20 +180,23 @@ export function MyBookings() {
     : '';
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div className="text-left">
-          <h1 className="text-2xl font-semibold leading-tight tracking-tight text-ink">
+    <div>
+      {/* Shorter dark header band */}
+      <section className="border-b border-ink-800 bg-gradient-to-b from-ink-900 to-ink-800 text-white">
+        <div className="mx-auto max-w-6xl px-4 py-7 text-left sm:px-6">
+          <h1 className="text-2xl font-semibold leading-tight tracking-tight text-white">
             My bookings
           </h1>
-          <p className="mt-1 text-sm text-muted">{subtitleText}</p>
+          <p className="mt-1 text-sm text-on-dark-muted">{subtitleText}</p>
         </div>
+      </section>
 
+      <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
         {/* Segmented status filter */}
         <div
           role="group"
           aria-label="Filter bookings by status"
-          className="inline-flex w-full flex-wrap rounded-lg border border-border bg-surface p-1 sm:w-fit"
+          className="inline-flex w-full flex-wrap rounded-lg border border-border bg-surface p-1 shadow-sm sm:w-fit"
         >
           {FILTER_OPTIONS.map((option) => {
             const isSelected = activeFilter === option.id;
@@ -199,7 +208,7 @@ export function MyBookings() {
                 onClick={() => setActiveFilter(option.id)}
                 className={`min-h-10 flex-1 rounded-md px-3 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:flex-initial sm:text-sm cursor-pointer ${
                   isSelected
-                    ? 'bg-neutral-bg font-medium text-ink'
+                    ? 'bg-ink-900 font-medium text-white'
                     : 'text-muted hover:text-ink'
                 }`}
               >
@@ -208,65 +217,65 @@ export function MyBookings() {
             );
           })}
         </div>
+
+        {successMessage && (
+          <Alert variant="success" onDismiss={() => setSuccessMessage('')}>
+            {successMessage}
+          </Alert>
+        )}
+
+        {loading && <BookingListSkeleton />}
+
+        {!loading && error && (
+          <div className="rounded-lg border border-border bg-surface p-6 text-left shadow-sm">
+            <Alert variant="error">{error}</Alert>
+            <div className="mt-4">
+              <Button variant="secondary" onClick={handleRetry}>
+                Retry
+              </Button>
+            </div>
+          </div>
+        )}
+
+        {!loading && !error && bookings.length === 0 && (
+          <div className="flex flex-col items-center justify-center rounded-lg border border-border bg-surface px-6 py-12 text-center shadow-sm">
+            <Ticket size={18} strokeWidth={1.75} className="text-icon-muted" aria-hidden="true" />
+            <p className="mt-3 text-sm text-muted">You have no bookings yet.</p>
+            <div className="mt-5">
+              <Link
+                to="/"
+                className="inline-flex h-10 items-center justify-center rounded-lg bg-accent px-4 text-sm font-medium text-white transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+              >
+                Browse events
+              </Link>
+            </div>
+          </div>
+        )}
+
+        {!loading && !error && bookings.length > 0 && filteredBookings.length === 0 && (
+          <div className="flex flex-col items-center justify-center rounded-lg border border-border bg-surface px-6 py-12 text-center shadow-sm">
+            <Ticket size={18} strokeWidth={1.75} className="text-icon-muted" aria-hidden="true" />
+            <p className="mt-3 text-sm text-muted">No {activeFilter} bookings.</p>
+            <div className="mt-5">
+              <Button variant="secondary" onClick={() => setActiveFilter('all')}>
+                Show all bookings
+              </Button>
+            </div>
+          </div>
+        )}
+
+        {!loading && !error && filteredBookings.length > 0 && (
+          <div className="space-y-4">
+            {filteredBookings.map((booking) => (
+              <BookingCard
+                key={booking._id}
+                booking={booking}
+                onRequestCancel={handleOpenCancelDialog}
+              />
+            ))}
+          </div>
+        )}
       </div>
-
-      {successMessage && (
-        <Alert variant="success" onDismiss={() => setSuccessMessage('')}>
-          {successMessage}
-        </Alert>
-      )}
-
-      {loading && <BookingListSkeleton />}
-
-      {!loading && error && (
-        <div className="rounded-lg border border-border bg-surface p-6 text-left">
-          <Alert variant="error">{error}</Alert>
-          <div className="mt-4">
-            <Button variant="secondary" onClick={handleRetry}>
-              Retry
-            </Button>
-          </div>
-        </div>
-      )}
-
-      {!loading && !error && bookings.length === 0 && (
-        <div className="rounded-lg border border-border bg-surface p-6 text-left">
-          <p className="text-sm text-muted">You have no bookings yet.</p>
-          <div className="mt-4">
-            <Link
-              to="/"
-              className="inline-flex h-10 items-center justify-center rounded-lg bg-accent px-4 text-sm font-medium text-white transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-            >
-              Browse events
-            </Link>
-          </div>
-        </div>
-      )}
-
-      {!loading && !error && bookings.length > 0 && filteredBookings.length === 0 && (
-        <div className="rounded-lg border border-border bg-surface p-6 text-left">
-          <p className="text-sm text-muted">
-            No {activeFilter} bookings.
-          </p>
-          <div className="mt-4">
-            <Button variant="secondary" onClick={() => setActiveFilter('all')}>
-              Show all bookings
-            </Button>
-          </div>
-        </div>
-      )}
-
-      {!loading && !error && filteredBookings.length > 0 && (
-        <div className="space-y-4">
-          {filteredBookings.map((booking) => (
-            <BookingCard
-              key={booking._id}
-              booking={booking}
-              onRequestCancel={handleOpenCancelDialog}
-            />
-          ))}
-        </div>
-      )}
 
       <ConfirmDialog
         open={Boolean(bookingToCancel)}

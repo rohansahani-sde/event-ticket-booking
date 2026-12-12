@@ -1,18 +1,21 @@
 import { Link } from 'react-router-dom';
+import { Clock, MapPin } from 'lucide-react';
 import {
-  formatDate,
-  formatDateTime,
+  formatBookingRef,
   formatPrice,
+  formatTime,
   getEventStatus,
 } from '../../utils/formatters';
 import Button from '../common/Button';
+import DateBlock from '../common/DateBlock';
 import BookingStatus from './BookingStatus';
 
 /**
- * Card displaying a single booking with event info, price, status, and conditional cancel action.
+ * Ticket-styled booking card with navy DateBlock, dashed divider, status pill, and conditional cancel action.
  */
 export function BookingCard({ booking, onRequestCancel }) {
-  const { event, tickets, totalPrice, status, bookedAt } = booking;
+  const { _id, event, tickets, totalPrice, status } = booking;
+  const isCancelled = status === 'cancelled';
 
   const canCancel =
     status === 'confirmed' &&
@@ -20,30 +23,55 @@ export function BookingCard({ booking, onRequestCancel }) {
     getEventStatus(event) !== 'started';
 
   const ticketLabel = `${tickets} ${Number(tickets) === 1 ? 'ticket' : 'tickets'}`;
+  const bookingRef = formatBookingRef(_id);
 
   return (
-    <article className="min-w-0 rounded-lg border border-border bg-surface p-5 text-left">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div className="min-w-0 space-y-1.5">
-          <div className="flex flex-wrap items-center gap-3">
-            <BookingStatus status={status} />
-            <span className="text-xs text-muted">
-              Booked on {formatDate(bookedAt)}
-            </span>
-          </div>
+    <article
+      className={`min-w-0 rounded-lg border border-border p-5 text-left shadow-sm ${
+        isCancelled ? 'bg-table-hover text-muted' : 'bg-surface'
+      }`}
+    >
+      <div className="flex items-start gap-4">
+        <DateBlock date={event?.date} muted={isCancelled || !event} />
 
+        <div className="min-w-0 flex-1">
           {event ? (
             <>
-              <h2 className="text-lg font-medium leading-snug text-ink break-words">
+              <h2
+                className={`text-base font-semibold leading-snug break-words ${
+                  isCancelled ? 'text-muted' : 'text-ink'
+                }`}
+              >
                 <Link
                   to={`/events/${event._id}`}
-                  className="hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded"
+                  className={`rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
+                    isCancelled ? 'hover:text-ink' : 'hover:text-accent'
+                  }`}
                 >
                   {event.name}
                 </Link>
               </h2>
-              <p className="text-sm text-muted break-words">{event.venue}</p>
-              <p className="text-sm text-muted">{formatDateTime(event.date)}</p>
+
+              <div className="mt-2 space-y-1 text-sm text-muted">
+                <p className="flex items-start gap-1.5">
+                  <MapPin
+                    size={16}
+                    strokeWidth={1.75}
+                    className="mt-0.5 shrink-0 text-muted"
+                    aria-hidden="true"
+                  />
+                  <span className="min-w-0 break-words">{event.venue}</span>
+                </p>
+                <p className="flex items-center gap-1.5">
+                  <Clock
+                    size={16}
+                    strokeWidth={1.75}
+                    className="shrink-0 text-muted"
+                    aria-hidden="true"
+                  />
+                  <span>{formatTime(event.date)}</span>
+                </p>
+              </div>
             </>
           ) : (
             <p className="text-base font-medium text-muted">
@@ -51,25 +79,34 @@ export function BookingCard({ booking, onRequestCancel }) {
             </p>
           )}
         </div>
+      </div>
 
-        <div className="flex flex-row items-center justify-between gap-4 border-t border-border pt-4 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
-          <div className="sm:text-right">
-            <p className="text-base font-semibold text-ink">
-              {formatPrice(totalPrice)}
-            </p>
-            <p className="mt-0.5 text-xs text-muted">{ticketLabel}</p>
-          </div>
-
-          {canCancel && (
-            <Button
-              variant="danger-secondary"
-              size="sm"
-              onClick={() => onRequestCancel(booking)}
-            >
-              Cancel booking
-            </Button>
+      {/* Dashed ticket stub divider */}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-border pt-4">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm">
+          {bookingRef && (
+            <span className="font-mono text-xs text-muted">
+              Ref #{bookingRef}
+            </span>
           )}
+          <span className={isCancelled ? 'text-muted' : 'text-ink'}>
+            {ticketLabel}
+          </span>
+          <span className={`font-semibold ${isCancelled ? 'text-muted' : 'text-ink'}`}>
+            {formatPrice(totalPrice)}
+          </span>
+          <BookingStatus status={status} />
         </div>
+
+        {canCancel && (
+          <Button
+            variant="danger"
+            size="sm"
+            onClick={() => onRequestCancel(booking)}
+          >
+            Cancel booking
+          </Button>
+        )}
       </div>
     </article>
   );

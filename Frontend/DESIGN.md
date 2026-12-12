@@ -3,57 +3,70 @@
 All UI components in `/Frontend` must follow these design rules and use the Tailwind v4 theme tokens defined in `src/index.css`.
 
 ## 1. Visual Direction
-Restrained, functional product design inspired by Linear, Stripe, and clean ticketing interfaces. Prioritise clarity, legibility, and predictable layout over decoration.
+Clean, high-contrast event-ticketing design combining deep navy structural anchors (`ink-950` / `ink-900` / `ink-800`), a soft cool blue-grey page background (`#e5ebf1`), crisp white cards, teal primary actions, and restrained gold highlights. Keep interfaces simple and free of visual noise.
 
 ## 2. Color Palette & Theme Tokens
-Defined in `src/index.css` via `@theme`. Use token utilities instead of arbitrary hex values or off-palette Tailwind colors.
+Defined in `src/index.css` via `@theme`. Use token utilities instead of arbitrary hex values.
 
-- **Page background (`--color-bg` / `bg-bg`)**: `#fafaf9` (warm off-white)
-- **Card / surface (`--color-surface` / `bg-surface`)**: `#ffffff`
-- **Primary text (`--color-ink` / `text-ink`)**: `#1c1917`
-- **Muted text (`--color-muted` / `text-muted`)**: `#57534e`
-- **Borders (`--color-border` / `border-border`)**: `#e7e5e4`
-- **Accent (`--color-accent` / `bg-accent`, `text-accent`)**: `#0f766e` (deep teal)
-- **Accent hover (`--color-accent-hover` / `hover:bg-accent-hover`)**: `#115e59`
+### Ink & Surfaces
+- **Deep navy ink**: `--color-ink-950` (`#0a1626`), `--color-ink-900` (`#0f2236`), `--color-ink-800` (`#17314d`), `--color-ink-700` (`#244563`)
+- **Page background (`bg-bg`)**: `#e5ebf1` (soft cool blue-grey)
+- **Card / surface (`bg-surface`)**: `#ffffff`
+- **Borders & dividers (`border-border`, `border-input-border`)**: `#cbd5e1`
+- **Table header / hover**: `--color-table-head` (`#eef2f6`), `--color-table-hover` (`#f4f7fa`)
+- **Skeleton loaders (`bg-skeleton`)**: `#d5dde6`
+- **Disabled controls (`bg-disabled-bg`, `text-disabled-text`)**: `#e2e8f0` background, `#64748b` text
+- **Muted empty-state icons (`text-icon-muted`)**: `#94a3b8`
+- **Primary text on light (`text-ink`)**: `#0f172a`
+- **Muted text on light (`text-muted`)**: `#475569`
+- **Muted text on dark (`text-on-dark-muted`)**: `#cbd5e1`
 
-### Semantic Status Colors (Status Only)
-- **Error / Destructive**: `--color-danger` (`#dc2626`), `--color-danger-hover` (`#b91c1c`), `--color-danger-bg` (`#fef2f2`), `--color-danger-border` (`#fecaca`)
-- **Confirmed / Success**: `--color-success` (`#15803d`), `--color-success-bg` (`#f0fdf4`), `--color-success-border` (`#bbf7d0`)
-- **Cancelled / Sold Out / Neutral**: `--color-neutral-status` (`#57534e`), `--color-neutral-bg` (`#f5f5f4`), `--color-neutral-border` (`#e7e5e4`)
+### Brand Accents
+- **Primary teal (`bg-accent`, `hover:bg-accent-hover`)**: `#0f766e` (hover `#115e59`)
+- **Light teal on dark surfaces (`text-accent-light`)**: `#5eead4`
+- **Gold highlight (`text-gold-500`, `border-gold-500`, `bg-gold-500`, `bg-gold-100`)**: `#d9a441` and `#faf1dc` (used sparingly for date-block month text, active nav underline, focus accents, and logo mark)
 
-### Disallowed Colors & Effects
-- No purple, no indigo, and no gradients of any kind.
-- No glassmorphism, backdrop blur, glow effects, heavy drop shadows, or hover lift/scale animations.
+### Category Pills (`getCategoryStyle` in `src/utils/formatters.js`)
+Small rounded pills (`12px` text, soft tinted background, darker text):
+- **Concert**: `#9f1239` on `#ffe4e6`
+- **Conference**: `#075985` on `#e0f2fe`
+- **Sports**: `#166534` on `#dcfce7`
+- **Theatre**: `#92400e` on `#fef3c7`
+
+### Semantic Status Pills
+- **Confirmed / Success**: `#166534` on `#dcfce7` (`--color-success`, `--color-success-bg`)
+- **Cancelled / Started / Neutral**: `#475569` on `#e2e8f0` (`--color-status-cancelled-text`, `--color-status-cancelled-bg`)
+- **Sold out / Error**: `#991b1b` on `#fee2e2` (`--color-danger`, `--color-danger-bg`)
+- **Low seats (`Only N left`)**: `#92400e` on `#fef3c7` (`--color-warning`, `--color-warning-bg`)
+
+### Gradients, Shadows & Disallowed Effects
+- A single subtle vertical gradient (`bg-gradient-to-b from-ink-900 to-ink-800`) is used **only** for dark page header bands. No other gradients anywhere.
+- **Shadows**: cards use `shadow-sm`; clickable cards transition to `shadow-md` and a slightly darker border on hover; dialogs use `shadow-xl`. No hover lift or scale animations.
+- No emojis, purple or indigo, rainbow/multi-colour gradients, glassmorphism, neon glows, lorem ipsum, exclamation marks, or marketing slogans.
 
 ## 3. Typography
-- **Font family (`--font-sans`)**: `Inter`, falling back to `system-ui, sans-serif` (loaded from Google Fonts in `index.html`).
+- **Font family (`--font-sans`)**: `Inter`, falling back to `system-ui, sans-serif`.
 - **Allowed weights**: `400` (`font-normal`), `500` (`font-medium`), `600` (`font-semibold`) only.
 - **Hierarchy**:
-  - Page title: `text-2xl font-semibold leading-tight tracking-tight text-ink`
-  - Section title: `text-lg font-medium leading-snug text-ink`
+  - Page title: `text-2xl font-semibold leading-tight tracking-tight`
+  - Section title: `text-lg font-medium leading-snug`
   - Body copy: `text-sm leading-5` or `text-base leading-6`
 - Keep text left-aligned across forms, cards, and headers.
 
-## 4. Surfaces & Spacing
-- **Cards**: `bg-surface border border-border rounded-lg` (1px border, 8px radius, little or no shadow).
-- **Layout container**: `max-w-6xl mx-auto px-4 sm:px-6` with an 8px spacing scale (`p-4`, `p-6`, `gap-4`, `gap-6`, `py-8`).
-- **Responsive range**: Must work cleanly from `360px` mobile width up to desktop.
+## 4. Surfaces, Date Blocks & Spacing
+- **Date block**: A `56px` (`w-14 h-14`) `bg-ink-900` rounded square (`8px` radius, `border border-ink-700`) with the 3-letter month in small uppercase `text-gold-500` on top and the day number in large semibold `text-white` below.
+- **Cards**: `bg-surface border border-border rounded-lg shadow-sm`.
+- **Dialogs**: `bg-surface rounded-xl shadow-xl` over an `ink-950` backdrop at 60% opacity (`bg-ink-950/60`).
+- **Layout container**: `max-w-6xl mx-auto px-4 sm:px-6` with an 8px spacing scale, responsive from `360px` up to desktop.
 
 ## 5. Controls & Buttons
-- **Buttons**: `h-10` (40px height), `rounded-lg` (8px radius), `text-sm font-medium`, visible keyboard focus ring (`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2`), and clearly muted disabled state (`disabled:opacity-50 disabled:cursor-not-allowed`).
-  - **Primary**: `bg-accent text-white hover:bg-accent-hover`
-  - **Secondary**: `bg-surface text-ink border border-border hover:bg-neutral-bg`
-  - **Destructive**: `bg-danger text-white hover:bg-danger-hover`
-- **Inputs**: Accessible `<label>` paired via `htmlFor`/`id`, explicit `type` and `autoComplete` attributes, `h-10`, `rounded-lg`, `border-border`, `focus:border-accent`, and inline red error text underneath when invalid.
+- **Buttons**: `h-10` (40px height), `rounded-lg` (8px radius), `text-sm font-medium`, visible keyboard focus ring, muted disabled state (`bg-disabled-bg text-disabled-text`).
+  - **Primary**: teal `#0f766e` with white text (hover `#115e59`)
+  - **Secondary**: white surface with `#cbd5e1` border
+  - **Destructive**: white surface with red text (`#991b1b`) and red-tinted hover (`#fee2e2`)
+  - **Dark outline**: transparent with `border-ink-700` and white text on dark surfaces
+- **Inputs**: White surface, `border-input-border` (`#cbd5e1`), teal focus ring, accessible `<label>`, inline red error text underneath when invalid.
 
-## 6. Icons & Copy
-- **Icons**: Use `lucide-react` only when an icon adds functional meaning (e.g., mobile menu toggle, alert indicator). Keep a consistent size (`size={18}`) and stroke width (`strokeWidth={1.75}`). Never use decorative icons or icons inside colored circles.
-- **Copy**: Plain, short, and specific (e.g., `"Sign in"`, `"Create account"`, `"Email"`, `"Password"`, `"No account? Create one"`).
-- **Strict exclusions**:
-  - No emojis anywhere in the UI.
-  - No exclamation marks in UI copy.
-  - No stock marketing slogans, big centered hero banners, decorative blobs/shapes, floating cards, or lorem ipsum.
-
-## 7. Feedback & Accessibility
-- Display form-level and field-level errors inline in red (`text-danger` or `Alert` component).
-- Show explicit loading text on submitting buttons (e.g., `"Signing in..."`, `"Creating account..."`) and disable the button while pending.
+## 6. Icons (`lucide-react`)
+Use **only** these icons at size `16` or `18`, stroke width `1.75`, never decorative:
+`MapPin`, `Clock`, `Search`, `SlidersHorizontal`, `X`, `Check`, `ArrowLeft`, `LogOut`, `Menu`, `Plus`, `Pencil`, `Trash2`, `Ticket`.

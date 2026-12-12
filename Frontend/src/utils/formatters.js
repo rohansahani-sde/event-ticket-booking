@@ -3,6 +3,21 @@
  */
 export const EVENT_CATEGORIES = ['concert', 'conference', 'sports', 'theatre'];
 
+const CATEGORY_STYLE_MAP = {
+  concert: 'bg-cat-concert-bg text-cat-concert-text',
+  conference: 'bg-cat-conference-bg text-cat-conference-text',
+  sports: 'bg-cat-sports-bg text-cat-sports-text',
+  theatre: 'bg-cat-theatre-bg text-cat-theatre-text',
+};
+
+/**
+ * Return consistent soft-tinted pill classes for an event category.
+ */
+export function getCategoryStyle(category) {
+  const key = typeof category === 'string' ? category.toLowerCase() : '';
+  return CATEGORY_STYLE_MAP[key] || 'bg-status-cancelled-bg text-status-cancelled-text';
+}
+
 /**
  * Format an ISO date string into a readable date and time in the user's locale.
  * Example: "Sat, 25 Dec 2026, 6:00 PM"
@@ -68,6 +83,27 @@ export function formatTime(isoString) {
 }
 
 /**
+ * Extract short uppercase month and day number for DateBlock display.
+ */
+export function getDateBlockParts(isoString) {
+  if (!isoString) {
+    return { month: 'N/A', day: '--' };
+  }
+
+  const date = new Date(isoString);
+  if (Number.isNaN(date.getTime())) {
+    return { month: 'N/A', day: '--' };
+  }
+
+  const month = new Intl.DateTimeFormat(undefined, { month: 'short' })
+    .format(date)
+    .toUpperCase();
+  const day = String(date.getDate());
+
+  return { month, day };
+}
+
+/**
  * Format a numeric price in Indian Rupees, or return "Free" when price is 0.
  */
 export function formatPrice(amount) {
@@ -108,39 +144,53 @@ export function getEventStatus(event) {
 }
 
 /**
- * Return plain seat availability copy and subtle text styling for event summaries.
+ * Return plain seat availability copy and soft pill styling for event cards and panels.
  */
 export function getSeatSummary(event, status = getEventStatus(event)) {
   if (status === 'started') {
     return {
       label: 'Event started',
-      toneClass: 'text-neutral-status',
+      pillClass: 'bg-status-cancelled-bg text-status-cancelled-text',
+      textClass: 'text-status-cancelled-text',
     };
   }
 
   if (status === 'sold-out') {
     return {
       label: 'Sold out',
-      toneClass: 'text-neutral-status',
+      pillClass: 'bg-danger-bg text-danger',
+      textClass: 'text-danger font-medium',
     };
   }
 
   const seats = Number(event?.seatsAvailable) || 0;
   if (seats <= 5) {
     return {
-      label: `Only ${seats} ${seats === 1 ? 'seat' : 'seats'} left`,
-      toneClass: 'text-accent font-medium',
+      label: `Only ${seats} left`,
+      pillClass: 'bg-warning-bg text-warning',
+      textClass: 'text-warning font-medium',
     };
   }
 
   return {
     label: `${seats} seats left`,
-    toneClass: 'text-muted',
+    pillClass: 'bg-table-head text-muted',
+    textClass: 'text-muted',
   };
 }
 
 /**
- * Convert an ISO date string to the local "YYYY-MM-DDTHH:mm" format required by datetime-local inputs.
+ * Format the last 8 characters of a MongoDB ID in uppercase for booking references.
+ */
+export function formatBookingRef(id) {
+  if (!id) {
+    return '';
+  }
+  return String(id).slice(-8).toUpperCase();
+}
+
+/**
+ * Convert an ISO date string to local "YYYY-MM-DDTHH:mm" format for datetime-local inputs.
  */
 export function toDateTimeLocalValue(isoString) {
   if (!isoString) {
