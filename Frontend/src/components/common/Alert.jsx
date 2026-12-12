@@ -34,7 +34,7 @@ export function Alert({ variant = 'error', children, className = '' }) {
       className={`flex items-start gap-2.5 rounded-lg border px-3.5 py-2.5 text-left text-sm ${container} ${className}`.trim()}
     >
       <Icon size={18} strokeWidth={1.75} className="mt-0.5 shrink-0" aria-hidden="true" />
-      <div className="leading-5">{children}</div>
+      <div className="flex-1 leading-5">{children}</div>
     </div>
   );
 }
