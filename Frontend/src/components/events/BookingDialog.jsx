@@ -1,5 +1,6 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { Minus, Plus } from 'lucide-react';
+import { useDialogAccessibility } from '../../hooks/useDialogAccessibility';
 import api from '../../services/api';
 import { formatDateTime, formatPrice } from '../../utils/formatters';
 import Alert from '../common/Alert';
@@ -18,36 +19,12 @@ function BookingDialogContent({ event, onClose, onSuccess }) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
-  // Move focus inside the dialog and lock body scroll while the modal is open.
-  useEffect(() => {
-    const previousFocusedElement = document.activeElement;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    const focusTimer = window.setTimeout(() => {
-      quantityInputRef.current?.focus();
-    }, 0);
-
-    return () => {
-      window.clearTimeout(focusTimer);
-      document.body.style.overflow = previousOverflow;
-      if (previousFocusedElement && typeof previousFocusedElement.focus === 'function') {
-        previousFocusedElement.focus();
-      }
-    };
-  }, []);
-
-  // Close the dialog when Escape is pressed unless a booking request is in flight.
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && !submitting) {
-        onClose();
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [submitting, onClose]);
+  useDialogAccessibility({
+    isOpen: true,
+    initialFocusRef: quantityInputRef,
+    onClose,
+    disabled: submitting,
+  });
 
   const parsedNumber = Number.parseInt(ticketInput, 10);
   const validTickets = Number.isNaN(parsedNumber)

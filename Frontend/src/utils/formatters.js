@@ -23,6 +23,46 @@ export function formatDateTime(isoString) {
 }
 
 /**
+ * Format an ISO date string into a readable date only in the user's locale.
+ */
+export function formatDate(isoString) {
+  if (!isoString) {
+    return '';
+  }
+
+  const date = new Date(isoString);
+  if (Number.isNaN(date.getTime())) {
+    return '';
+  }
+
+  return new Intl.DateTimeFormat(undefined, {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  }).format(date);
+}
+
+/**
+ * Format an ISO date string into a readable time only in the user's locale.
+ */
+export function formatTime(isoString) {
+  if (!isoString) {
+    return '';
+  }
+
+  const date = new Date(isoString);
+  if (Number.isNaN(date.getTime())) {
+    return '';
+  }
+
+  return new Intl.DateTimeFormat(undefined, {
+    hour: 'numeric',
+    minute: '2-digit',
+  }).format(date);
+}
+
+/**
  * Format a numeric price in Indian Rupees, or return "Free" when price is 0.
  */
 export function formatPrice(amount) {
@@ -60,6 +100,38 @@ export function getEventStatus(event) {
   }
 
   return 'available';
+}
+
+/**
+ * Return plain seat availability copy and subtle text styling for event summaries.
+ */
+export function getSeatSummary(event, status = getEventStatus(event)) {
+  if (status === 'started') {
+    return {
+      label: 'Event started',
+      toneClass: 'text-neutral-status',
+    };
+  }
+
+  if (status === 'sold-out') {
+    return {
+      label: 'Sold out',
+      toneClass: 'text-neutral-status',
+    };
+  }
+
+  const seats = Number(event?.seatsAvailable) || 0;
+  if (seats <= 5) {
+    return {
+      label: `Only ${seats} ${seats === 1 ? 'seat' : 'seats'} left`,
+      toneClass: 'text-accent font-medium',
+    };
+  }
+
+  return {
+    label: `${seats} seats left`,
+    toneClass: 'text-muted',
+  };
 }
 
 /**

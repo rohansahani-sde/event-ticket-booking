@@ -4,40 +4,9 @@ import {
   formatDateTime,
   formatPrice,
   getEventStatus,
+  getSeatSummary,
 } from '../../utils/formatters';
 import Button from '../common/Button';
-
-/**
- * Return plain seat availability copy and subtle text color styling.
- */
-function getSeatSummary(event, status) {
-  if (status === 'started') {
-    return {
-      label: 'Event started',
-      toneClass: 'text-neutral-status',
-    };
-  }
-
-  if (status === 'sold-out') {
-    return {
-      label: 'Sold out',
-      toneClass: 'text-neutral-status',
-    };
-  }
-
-  const seats = Number(event.seatsAvailable);
-  if (seats <= 5) {
-    return {
-      label: `Only ${seats} ${seats === 1 ? 'seat' : 'seats'} left`,
-      toneClass: 'text-accent font-medium',
-    };
-  }
-
-  return {
-    label: `${seats} seats left`,
-    toneClass: 'text-muted',
-  };
-}
 
 /**
  * Displays a single event summary card with link to details and a Book action.

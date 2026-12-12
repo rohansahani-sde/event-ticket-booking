@@ -8,25 +8,34 @@ const VARIANT_CLASSES = {
     'bg-surface text-ink border border-border hover:bg-neutral-bg focus-visible:ring-accent',
   danger:
     'bg-danger text-white hover:bg-danger-hover focus-visible:ring-danger',
+  'danger-secondary':
+    'bg-surface text-danger border border-border hover:bg-danger-bg hover:border-danger-border focus-visible:ring-danger',
+};
+
+const SIZE_CLASSES = {
+  md: 'h-10 px-4 text-sm',
+  sm: 'h-9 px-3 text-xs',
 };
 
 export function Button({
   children,
   type = 'button',
   variant = 'primary',
+  size = 'md',
   disabled = false,
   loading = false,
   className = '',
   ...props
 }) {
   const variantStyle = VARIANT_CLASSES[variant] || VARIANT_CLASSES.primary;
+  const sizeStyle = SIZE_CLASSES[size] || SIZE_CLASSES.md;
   const isDisabled = disabled || loading;
 
   return (
     <button
       type={type}
       disabled={isDisabled}
-      className={`inline-flex h-10 items-center justify-center rounded-lg px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer ${variantStyle} ${className}`.trim()}
+      className={`inline-flex items-center justify-center rounded-lg font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer ${sizeStyle} ${variantStyle} ${className}`.trim()}
       {...props}
     >
       {children}
