@@ -17,13 +17,13 @@ export function EventCard({ event, onBook }) {
   const seatSummary = getSeatSummary(event, status);
 
   return (
-    <article className="flex flex-col justify-between rounded-lg border border-border bg-surface p-5 text-left">
-      <div>
+    <article className="min-w-0 flex flex-col justify-between rounded-lg border border-border bg-surface p-5 text-left">
+      <div className="min-w-0">
         <p className="text-xs font-medium text-muted">
           {capitalizeLabel(event.category)}
         </p>
 
-        <h2 className="mt-1.5 text-lg font-medium leading-snug text-ink">
+        <h2 className="mt-1.5 text-lg font-medium leading-snug text-ink break-words">
           <Link
             to={`/events/${event._id}`}
             className="hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded"
@@ -35,7 +35,7 @@ export function EventCard({ event, onBook }) {
         <dl className="mt-3 space-y-1 text-sm text-muted">
           <div>
             <dt className="sr-only">Venue</dt>
-            <dd>{event.venue}</dd>
+            <dd className="break-words">{event.venue}</dd>
           </div>
           <div>
             <dt className="sr-only">Date and time</dt>

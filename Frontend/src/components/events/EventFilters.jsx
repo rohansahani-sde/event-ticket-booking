@@ -31,7 +31,7 @@ export function EventFilters({
     >
       {/* Primary search row */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+        <div className="min-w-0 lg:col-span-2">
           <Input
             id="filter-name"
             name="name"
@@ -43,7 +43,7 @@ export function EventFilters({
           />
         </div>
 
-        <div className="w-full text-left">
+        <div className="min-w-0 w-full text-left">
           <label
             htmlFor="filter-category"
             className="mb-1.5 block text-sm font-medium text-ink"

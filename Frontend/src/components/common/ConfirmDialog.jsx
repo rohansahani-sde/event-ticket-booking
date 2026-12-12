@@ -50,13 +50,13 @@ export function ConfirmDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
-        className="w-full max-w-md rounded-lg border border-border bg-surface p-6 text-left"
+        className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-lg border border-border bg-surface p-5 text-left sm:p-6"
       >
-        <h2 id={titleId} className="text-lg font-medium leading-snug text-ink">
+        <h2 id={titleId} className="text-lg font-medium leading-snug text-ink break-words">
           {title}
         </h2>
 
-        <p id={descriptionId} className="mt-2 text-sm leading-5 text-muted">
+        <p id={descriptionId} className="mt-2 text-sm leading-5 text-muted break-words">
           {message}
         </p>
 

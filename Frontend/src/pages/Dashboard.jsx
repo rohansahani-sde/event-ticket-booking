@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { X } from 'lucide-react';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useEvents } from '../hooks/useEvents';
 import Alert from '../components/common/Alert';
 import Button from '../components/common/Button';
@@ -76,6 +76,7 @@ function EventGridSkeleton() {
  * Events dashboard displaying upcoming events with search, filters, and ticket booking.
  */
 export function Dashboard() {
+  useDocumentTitle('Upcoming events');
   const { events, loading, error, fetchEvents } = useEvents();
 
   const [filters, setFilters] = useState(EMPTY_FILTERS);
@@ -140,18 +141,8 @@ export function Dashboard() {
       </div>
 
       {successMessage && (
-        <Alert variant="success" className="items-center justify-between">
-          <div className="flex items-center justify-between gap-4 w-full">
-            <span>{successMessage}</span>
-            <button
-              type="button"
-              onClick={() => setSuccessMessage('')}
-              aria-label="Dismiss message"
-              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded text-success hover:bg-success-border/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
-            >
-              <X size={18} strokeWidth={1.75} aria-hidden="true" />
-            </button>
-          </div>
+        <Alert variant="success" onDismiss={() => setSuccessMessage('')}>
+          {successMessage}
         </Alert>
       )}
 

@@ -16,7 +16,7 @@ export function Input({
   const errorId = `${inputId}-error`;
 
   return (
-    <div className="w-full text-left">
+    <div className="min-w-0 w-full text-left">
       {label && (
         <label
           htmlFor={inputId}
@@ -30,7 +30,7 @@ export function Input({
         type={type}
         aria-invalid={error ? 'true' : undefined}
         aria-describedby={error ? errorId : undefined}
-        className={`h-10 w-full rounded-lg border bg-surface px-3 text-sm text-ink placeholder:text-muted/70 transition-colors focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-neutral-bg disabled:text-muted ${
+        className={`h-10 min-w-0 w-full rounded-lg border bg-surface px-3 text-sm text-ink placeholder:text-muted transition-colors focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-neutral-bg disabled:text-muted ${
           error
             ? 'border-danger focus:border-danger focus:ring-danger/20'
             : 'border-border focus:border-accent focus:ring-accent/20'

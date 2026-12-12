@@ -70,14 +70,14 @@ function AddSeatsDialogContent({ event, onClose, onSuccess }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="w-full max-w-md rounded-lg border border-border bg-surface p-6 text-left"
+        className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-lg border border-border bg-surface p-5 text-left sm:p-6"
       >
         <h2 id={titleId} className="text-lg font-medium leading-snug text-ink">
           Add seats
         </h2>
 
         <div className="mt-2 space-y-1 text-sm text-muted">
-          <p className="font-medium text-ink">{event.name}</p>
+          <p className="font-medium text-ink break-words">{event.name}</p>
           <p>Current seats: {currentSeats}</p>
         </div>
 

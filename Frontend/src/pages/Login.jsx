@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import Alert from '../components/common/Alert';
 import Button from '../components/common/Button';
 import Input from '../components/common/Input';
@@ -11,6 +12,7 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
  * Sign-in page with client-side validation and inline backend error handling.
  */
 export function Login() {
+  useDocumentTitle('Sign in');
   const { login } = useAuth();
   const navigate = useNavigate();
 
@@ -66,7 +68,7 @@ export function Login() {
         <div className="mb-6 text-left">
           <Link
             to="/"
-            className="text-sm font-semibold tracking-tight text-ink hover:text-accent"
+            className="inline-block rounded text-sm font-semibold tracking-tight text-ink hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
           >
             Eventix
           </Link>
@@ -135,7 +137,7 @@ export function Login() {
           No account?{' '}
           <Link
             to="/register"
-            className="font-medium text-accent hover:text-accent-hover underline-offset-4 hover:underline"
+            className="rounded font-medium text-accent hover:text-accent-hover underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
           >
             Create one
           </Link>

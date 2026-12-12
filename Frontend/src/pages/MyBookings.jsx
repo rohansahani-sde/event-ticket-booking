@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { X } from 'lucide-react';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import api from '../services/api';
 import Alert from '../components/common/Alert';
 import Button from '../components/common/Button';
@@ -46,6 +46,7 @@ function BookingListSkeleton() {
  * Displays the authenticated user's bookings with status filtering and cancellation.
  */
 export function MyBookings() {
+  useDocumentTitle('My bookings');
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -186,7 +187,7 @@ export function MyBookings() {
         <div
           role="group"
           aria-label="Filter bookings by status"
-          className="inline-flex w-fit rounded-lg border border-border bg-surface p-1"
+          className="inline-flex w-full flex-wrap rounded-lg border border-border bg-surface p-1 sm:w-fit"
         >
           {FILTER_OPTIONS.map((option) => {
             const isSelected = activeFilter === option.id;
@@ -196,7 +197,7 @@ export function MyBookings() {
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => setActiveFilter(option.id)}
-                className={`rounded-md px-3 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer ${
+                className={`min-h-10 flex-1 rounded-md px-3 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:flex-initial sm:text-sm cursor-pointer ${
                   isSelected
                     ? 'bg-neutral-bg font-medium text-ink'
                     : 'text-muted hover:text-ink'
@@ -210,18 +211,8 @@ export function MyBookings() {
       </div>
 
       {successMessage && (
-        <Alert variant="success">
-          <div className="flex w-full items-center justify-between gap-4">
-            <span>{successMessage}</span>
-            <button
-              type="button"
-              onClick={() => setSuccessMessage('')}
-              aria-label="Dismiss message"
-              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded text-success hover:bg-success-border/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
-            >
-              <X size={18} strokeWidth={1.75} aria-hidden="true" />
-            </button>
-          </div>
+        <Alert variant="success" onDismiss={() => setSuccessMessage('')}>
+          {successMessage}
         </Alert>
       )}
 

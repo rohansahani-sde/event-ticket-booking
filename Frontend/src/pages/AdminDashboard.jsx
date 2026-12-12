@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { X } from 'lucide-react';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useEvents } from '../hooks/useEvents';
 import api from '../services/api';
 import {
@@ -62,6 +62,7 @@ function AdminEventsSkeleton() {
  * Admin dashboard for creating, editing, adding seats to, and deleting upcoming events.
  */
 export function AdminDashboard() {
+  useDocumentTitle('Manage events');
   const { events, loading, error, fetchEvents } = useEvents('/events');
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -158,10 +159,10 @@ export function AdminDashboard() {
     : `${events.length} ${events.length === 1 ? 'event' : 'events'}`;
 
   const actionLinkClass =
-    'rounded px-1.5 py-1 text-xs font-medium text-ink transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer whitespace-nowrap';
+    'inline-flex min-h-10 items-center rounded px-2 text-xs font-medium text-ink transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer whitespace-nowrap';
 
   const deleteLinkClass =
-    'rounded px-1.5 py-1 text-xs font-medium text-danger transition-colors hover:text-danger-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger cursor-pointer whitespace-nowrap';
+    'inline-flex min-h-10 items-center rounded px-2 text-xs font-medium text-danger transition-colors hover:text-danger-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger cursor-pointer whitespace-nowrap';
 
   return (
     <div className="space-y-6">
@@ -180,18 +181,8 @@ export function AdminDashboard() {
       </div>
 
       {successMessage && (
-        <Alert variant="success">
-          <div className="flex w-full items-center justify-between gap-4">
-            <span>{successMessage}</span>
-            <button
-              type="button"
-              onClick={() => setSuccessMessage('')}
-              aria-label="Dismiss message"
-              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded text-success hover:bg-success-border/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
-            >
-              <X size={18} strokeWidth={1.75} aria-hidden="true" />
-            </button>
-          </div>
+        <Alert variant="success" onDismiss={() => setSuccessMessage('')}>
+          {successMessage}
         </Alert>
       )}
 
@@ -331,7 +322,7 @@ export function AdminDashboard() {
                   <span>{capitalizeLabel(event.category)}</span>
                 </div>
 
-                <h2 className="mt-1.5 text-base font-medium leading-snug text-ink">
+                <h2 className="mt-1.5 text-base font-medium leading-snug text-ink break-words">
                   <Link
                     to={`/events/${event._id}`}
                     className="hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
@@ -341,7 +332,7 @@ export function AdminDashboard() {
                 </h2>
 
                 <div className="mt-2 space-y-1 text-sm text-muted">
-                  <p>{event.venue}</p>
+                  <p className="break-words">{event.venue}</p>
                   <p>{formatDateTime(event.date)}</p>
                 </div>
 

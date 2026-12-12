@@ -157,7 +157,7 @@ function EventFormDialogContent({ event, onClose, onSuccess }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-lg border border-border bg-surface p-6 text-left"
+        className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-lg border border-border bg-surface p-5 text-left sm:p-6"
       >
         <h2 id={titleId} className="text-lg font-medium leading-snug text-ink">
           {isEditing ? 'Edit event' : 'Add event'}

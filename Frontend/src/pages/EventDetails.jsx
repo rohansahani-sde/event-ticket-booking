@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, X } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import api from '../services/api';
 import {
   capitalizeLabel,
@@ -61,6 +62,10 @@ function EventDetailsContent({ id }) {
 
   const [bookingDialogOpen, setBookingDialogOpen] = useState(false);
   const [bookingSuccess, setBookingSuccess] = useState('');
+
+  useDocumentTitle(
+    event ? event.name : notFound ? 'Event not found' : 'Event details'
+  );
 
   useEffect(() => {
     let active = true;
@@ -133,7 +138,7 @@ function EventDetailsContent({ id }) {
       <div className="text-left">
         <Link
           to="/"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded"
+          className="inline-flex min-h-10 items-center gap-1.5 rounded px-1 text-sm font-medium text-muted transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
           <ArrowLeft size={18} strokeWidth={1.75} aria-hidden="true" />
           <span>Back to events</span>
@@ -141,25 +146,15 @@ function EventDetailsContent({ id }) {
       </div>
 
       {bookingSuccess && (
-        <Alert variant="success">
-          <div className="flex w-full items-start justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span>{bookingSuccess}</span>
-              <Link
-                to="/bookings"
-                className="font-medium underline underline-offset-4 hover:opacity-80"
-              >
-                View my bookings
-              </Link>
-            </div>
-            <button
-              type="button"
-              onClick={() => setBookingSuccess('')}
-              aria-label="Dismiss message"
-              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded text-success hover:bg-success-border/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer"
+        <Alert variant="success" onDismiss={() => setBookingSuccess('')}>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span>{bookingSuccess}</span>
+            <Link
+              to="/bookings"
+              className="font-medium underline underline-offset-4 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
             >
-              <X size={18} strokeWidth={1.75} aria-hidden="true" />
-            </button>
+              View my bookings
+            </Link>
           </div>
         </Alert>
       )}
@@ -199,21 +194,21 @@ function EventDetailsContent({ id }) {
       {!loading && !notFound && !error && event && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {/* Left column: primary event information */}
-          <section className="rounded-lg border border-border bg-surface p-6 text-left lg:col-span-2">
+          <section className="min-w-0 rounded-lg border border-border bg-surface p-6 text-left lg:col-span-2">
             <p className="text-xs font-medium text-muted">
               {capitalizeLabel(event.category)}
             </p>
 
-            <h1 className="mt-1.5 text-2xl font-semibold leading-tight tracking-tight text-ink">
+            <h1 className="mt-1.5 text-2xl font-semibold leading-tight tracking-tight text-ink break-words">
               {event.name}
             </h1>
 
-            <p className="mt-1.5 text-xs text-muted">
+            <p className="mt-1.5 text-xs text-muted break-words">
               Event code: {event.eventCode}
             </p>
 
             <div className="mt-4 space-y-1 text-sm text-muted">
-              <p>{event.venue}</p>
+              <p className="break-words">{event.venue}</p>
               <p>{formatDateTime(event.date)}</p>
             </div>
 
@@ -225,7 +220,7 @@ function EventDetailsContent({ id }) {
               <dl className="mt-4 divide-y divide-border text-sm">
                 <div className="flex flex-col gap-1 py-3 sm:flex-row sm:justify-between sm:gap-4">
                   <dt className="text-muted">Venue</dt>
-                  <dd className="font-medium text-ink">{event.venue}</dd>
+                  <dd className="font-medium text-ink break-words sm:text-right">{event.venue}</dd>
                 </div>
                 <div className="flex flex-col gap-1 py-3 sm:flex-row sm:justify-between sm:gap-4">
                   <dt className="text-muted">Date</dt>

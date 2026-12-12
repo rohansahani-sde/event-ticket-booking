@@ -22,9 +22,9 @@ export function BookingCard({ booking, onRequestCancel }) {
   const ticketLabel = `${tickets} ${Number(tickets) === 1 ? 'ticket' : 'tickets'}`;
 
   return (
-    <article className="rounded-lg border border-border bg-surface p-5 text-left">
+    <article className="min-w-0 rounded-lg border border-border bg-surface p-5 text-left">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <div className="flex flex-wrap items-center gap-3">
             <BookingStatus status={status} />
             <span className="text-xs text-muted">
@@ -34,7 +34,7 @@ export function BookingCard({ booking, onRequestCancel }) {
 
           {event ? (
             <>
-              <h2 className="text-lg font-medium leading-snug text-ink">
+              <h2 className="text-lg font-medium leading-snug text-ink break-words">
                 <Link
                   to={`/events/${event._id}`}
                   className="hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded"
@@ -42,7 +42,7 @@ export function BookingCard({ booking, onRequestCancel }) {
                   {event.name}
                 </Link>
               </h2>
-              <p className="text-sm text-muted">{event.venue}</p>
+              <p className="text-sm text-muted break-words">{event.venue}</p>
               <p className="text-sm text-muted">{formatDateTime(event.date)}</p>
             </>
           ) : (

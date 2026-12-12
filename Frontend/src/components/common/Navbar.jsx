@@ -5,7 +5,7 @@ import { useAuth } from '../../hooks/useAuth';
 import Button from './Button';
 
 /**
- * Top navigation bar with responsive mobile menu.
+ * Top navigation bar with subtle active-route underline and responsive mobile menu.
  */
 export function Navbar() {
   const { user, logout } = useAuth();
@@ -23,15 +23,17 @@ export function Navbar() {
   };
 
   const navLinkClass = ({ isActive }) =>
-    `text-sm font-medium transition-colors ${
-      isActive ? 'text-ink' : 'text-muted hover:text-ink'
+    `inline-flex h-16 items-center border-b-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+      isActive
+        ? 'border-accent text-ink'
+        : 'border-transparent text-muted hover:text-ink'
     }`;
 
   const mobileNavLinkClass = ({ isActive }) =>
-    `block rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+    `flex min-h-10 items-center border-l-2 pl-3 pr-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
       isActive
-        ? 'bg-neutral-bg text-ink'
-        : 'text-muted hover:bg-neutral-bg hover:text-ink'
+        ? 'border-accent font-medium text-ink'
+        : 'border-transparent text-muted hover:text-ink'
     }`;
 
   return (
@@ -41,7 +43,7 @@ export function Navbar() {
           <Link
             to="/"
             onClick={closeMenu}
-            className="text-lg font-semibold tracking-tight text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 rounded"
+            className="inline-flex min-h-10 items-center rounded text-lg font-semibold tracking-tight text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
           >
             Eventix
           </Link>
@@ -67,7 +69,7 @@ export function Navbar() {
         <div className="hidden items-center gap-4 md:flex">
           {user ? (
             <>
-              <span className="text-sm text-muted">{user.name}</span>
+              <span className="max-w-48 truncate text-sm text-muted">{user.name}</span>
               <Button variant="secondary" onClick={handleLogout}>
                 Logout
               </Button>
@@ -76,7 +78,7 @@ export function Navbar() {
             <>
               <Link
                 to="/login"
-                className="text-sm font-medium text-muted transition-colors hover:text-ink"
+                className="inline-flex min-h-10 items-center rounded px-2 text-sm font-medium text-muted transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 Sign in
               </Link>
@@ -90,7 +92,7 @@ export function Navbar() {
           )}
         </div>
 
-        {/* Mobile menu button */}
+        {/* Mobile menu toggle button */}
         <button
           type="button"
           onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -129,8 +131,8 @@ export function Navbar() {
                 )}
               </nav>
 
-              <div className="border-t border-border pt-3 flex items-center justify-between gap-3">
-                <span className="truncate text-sm text-muted">{user.name}</span>
+              <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
+                <span className="min-w-0 truncate text-sm text-muted">{user.name}</span>
                 <Button variant="secondary" onClick={handleLogout}>
                   Logout
                 </Button>
@@ -141,14 +143,14 @@ export function Navbar() {
               <Link
                 to="/login"
                 onClick={closeMenu}
-                className="inline-flex h-10 items-center justify-center rounded-lg border border-border bg-surface px-4 text-sm font-medium text-ink hover:bg-neutral-bg"
+                className="inline-flex h-10 items-center justify-center rounded-lg border border-border bg-surface px-4 text-sm font-medium text-ink hover:bg-neutral-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 Sign in
               </Link>
               <Link
                 to="/register"
                 onClick={closeMenu}
-                className="inline-flex h-10 items-center justify-center rounded-lg bg-accent px-4 text-sm font-medium text-white hover:bg-accent-hover"
+                className="inline-flex h-10 items-center justify-center rounded-lg bg-accent px-4 text-sm font-medium text-white hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 Create account
               </Link>
