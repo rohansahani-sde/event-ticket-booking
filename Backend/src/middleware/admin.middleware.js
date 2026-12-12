@@ -1,4 +1,4 @@
-import ApiError from "../utils/ApiError"
+import ApiError from "../utils/ApiError.js"
 
 const adminOnly = (req, res, next) =>{
     if(req.user.role !== 'admin'){

@@ -3,6 +3,7 @@ import cors from 'cors'
 
 import authRouter from "./routes/auth.routes.js"
 import errorHandler from "./middleware/error.middleware.js"
+import eventRoutes from './routes/event.routes.js';
 
 
 
@@ -15,6 +16,7 @@ app.get("/api/health", (req, res) =>{
 })
 
 app.use("/api/auth", authRouter);
+app.use('/api/events', eventRoutes);
 
 
 app.use(errorHandler)
