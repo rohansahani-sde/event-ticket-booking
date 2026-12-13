@@ -4,6 +4,10 @@ A full-stack web application for browsing events and booking tickets, built with
 
 Users can register, search upcoming events, book tickets and cancel bookings. Admins can create, update and delete events and add seats.
 
+## Demo
+
+Walkthrough video: [Link](https://drive.google.com/file/d/1da2sdYgD9Iv2sYF35bWVdIcsDxix14CO/view?usp=sharing)
+
 ## Screenshots
 
 | Login | Dashboard |
